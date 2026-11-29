@@ -12,16 +12,24 @@ import {
 } from "@/components/ui/card";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Icons } from "@/components/icons";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, cn } from "@/lib/utils";
 
 // npx shadcn@latest add aspect-ratio
-interface ProductProps {
+// interface ProductProps {
+//   product: Product;
+// }
+
+// I'm going to create a product display card. To make this card, I need to receive the product's information.
+interface ProductProps extends React.HTMLAttributes<HTMLDivElement> {
+  // it means the card must receive product information
   product: Product;
 }
 
-function ProductCard({ product }: ProductProps) {
+//! 2. <Link to={`/products/${product.id}`} aria-label={product.name}> creates a link using that product's ID.
+//! If the product ID is uuid1, then the link will be /products/uuid1.
+function ProductCard({ product, className }: ProductProps) {
   return (
-    <Card className="size-full overflow-hidden rounded-lg">
+    <Card className={cn("size-full overflow-hidden rounded-lg", className)}>
       <Link to={`/products/${product.id}`} aria-label={product.name}>
         <CardHeader className="border-b p-0">
           <AspectRatio ratio={1 / 1} className="bg-muted">
