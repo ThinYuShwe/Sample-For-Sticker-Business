@@ -17,14 +17,16 @@ const products = siteConfig.mainNav[0].card;
 
 export function DesktopNavigation() {
   return (
-    <div className="hidden lg:flex lg:flex-1 gap-14 items-center">
+    <div className="hidden items-center gap-14 lg:flex lg:flex-1">
       {/* ! This is Desktop Menu */}
-      <div className="flex gap-2 items-center">
-        <a href="#" className="-m-1.5 p-1.5">
+      <div className="flex items-center gap-2">
+        <Link to="/" className="-m-1.5 p-1.5">
           <span className="sr-only">Home</span>
           <HomeIcon className="size-5" />
-        </a>
-        <p className="text-md font-medium text-foreground">Sticker Business</p>
+        </Link>
+        <Link to="/" className="text-md text-foreground font-medium">
+          <p className="">Sticker Business</p>
+        </Link>
       </div>
       <PopoverGroup className="hidden lg:flex lg:gap-x-12">
         {/* * This is the Desktop navigation area,
@@ -32,7 +34,7 @@ export function DesktopNavigation() {
          * lg:gap-x-12 is to space between links */}
         <Popover className="relative">
           {/* * This Popover creates a dropdown menu container */}
-          <PopoverButton className="flex items-center gap-x-1 text-sm/6 font-semibold text-foreground cursor-pointer">
+          <PopoverButton className="text-foreground flex cursor-pointer items-center gap-x-1 text-sm/6 font-semibold">
             {siteConfig.mainNav[0].title}
             <ChevronDownIcon
               aria-hidden="true"
@@ -61,7 +63,7 @@ export function DesktopNavigation() {
                       <img
                         src={item.img}
                         alt={item.title}
-                        className="size-6 object-cover w-12 h-12 rounded-lg"
+                        className="size-6 h-12 w-12 rounded-lg object-cover"
                       />
                     </div>
                     <div className="flex-auto">
@@ -88,13 +90,13 @@ export function DesktopNavigation() {
           </PopoverPanel>
         </Popover>
 
-        <a href="#" className="text-sm/6 font-semibold text-foreground">
+        <a href="#" className="text-foreground text-sm/6 font-semibold">
           Services
         </a>
-        <Link to="/blogs" className="text-sm/6 font-semibold text-foreground">
+        <Link to="/blogs" className="text-foreground text-sm/6 font-semibold">
           Blog
         </Link>
-        <a href="#" className="text-sm/6 font-semibold text-foreground">
+        <a href="#" className="text-foreground text-sm/6 font-semibold">
           About Us
         </a>
       </PopoverGroup>

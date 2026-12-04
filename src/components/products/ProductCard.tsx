@@ -11,7 +11,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { Icons } from "@/components/icons";
+import { Icons } from "@/components/ui/icons";
 import { formatPrice, cn } from "@/lib/utils";
 
 // npx shadcn@latest add aspect-ratio
