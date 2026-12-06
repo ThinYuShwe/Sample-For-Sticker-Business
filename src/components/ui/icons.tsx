@@ -8,6 +8,7 @@ import {
   PlusIcon,
   StarIcon,
   HeartIcon,
+  MinusIcon,
 } from "@radix-ui/react-icons";
 
 import type { SVGProps } from "react";
@@ -41,4 +42,5 @@ export const Icons = {
   plus: PlusIcon,
   star: StarIcon,
   heart: HeartIcon,
+  minus: MinusIcon,
 };
