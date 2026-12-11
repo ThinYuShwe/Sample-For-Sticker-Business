@@ -92,6 +92,6 @@ export const products: Product[] = [
     discount: 20,
     rating: 5,
     inventory: 8,
-    status: "active",
+    status: "not_active",
   },
 ];

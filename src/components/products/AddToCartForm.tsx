@@ -41,8 +41,13 @@ export function AddToCartForm({ canBuy }: showBuyNowProps) {
       onSubmit={form.handleSubmit(onSubmit)}
       className="flex max-w-65 flex-col gap-4"
     >
-      <div className="">
-        <Button>
+      <div className="flex flex-row">
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          className="size-8 shrink-0 cursor-pointer rounded-r-none"
+        >
           <Icons.minus className="size-3" aria-hidden="true" />
           <span className="sr-only">Remove one item</span>
         </Button>
@@ -50,47 +55,47 @@ export function AddToCartForm({ canBuy }: showBuyNowProps) {
           name="quantity"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name} className="text-1xl">
+            <Field data-invalid={fieldState.invalid} className="w-fit">
+              <FieldLabel htmlFor={field.name} className="sr-only">
                 Quantity
               </FieldLabel>
-              <div className="relative w-full">
+              <div className="">
                 <Input
                   {...field}
                   id={field.name}
                   type="number"
-                  placeholder="1"
-                  className="border-foreground text-foreground placeholder:text-foreground border pr-12"
+                  inputMode="numeric"
+                  min={0}
+                  max={100}
+                  step={1}
+                  className="h-8 w-26 rounded-none border text-center"
                   aria-invalid={fieldState.invalid}
                 />
-                <Button
-                  type="submit"
-
-                  className="bg-foreground absolute top-1/2 right-1 z-10 h-6 w-8 -translate-y-1/2 cursor-pointer border-2 border-black p-0"
-                >
-                  {/* {loading ? (
-                  <Loader2 className="size-4 animate-spin text-white" />
-                ) : (
-                  <ArrowRight aria-hidden="true" className="text-white" />
-                )} */}
-                </Button>
               </div>
 
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
         />
-        <Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          className="size-8 shrink-0 cursor-pointer rounded-l-none"
+        >
           <Icons.plus className="size-3" aria-hidden="true" />
           <span className="sr-only">Add one item</span>
         </Button>
       </div>
-      <div className="flex items-center space-x-2.5">
+      <div className="flex w-full items-center gap-2.5 space-x-2.5">
         <Button
           type="button"
           aria-label="Buy Now"
           size="sm"
-          className={cn("bg-grey w-full font-bold", canBuy && "bg-slate-400")}
+          className={cn(
+            "min-w-0 flex-1 cursor-pointer bg-green-600 font-bold text-white",
+            !canBuy && "bg-slate-400",
+          )}
         >
           Buy Now
         </Button>
@@ -99,7 +104,7 @@ export function AddToCartForm({ canBuy }: showBuyNowProps) {
           aria-label="Add To Cart"
           variant={canBuy ? "outline" : "default"}
           size="sm"
-          className="w-full font-semibold"
+          className="min-w-0 flex-1 cursor-pointer font-semibold"
         >
           Add To Cart
         </Button>

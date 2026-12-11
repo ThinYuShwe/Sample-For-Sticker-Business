@@ -17,6 +17,7 @@ import {
 import { formatPrice } from "@/lib/utils";
 import Rating from "@/components/products/Rating";
 import AddToFavourite from "@/components/products/AddToFavourite";
+import AddToCartForm from "@/components/products/AddToCartForm";
 
 function ProductDetail() {
   //! 3. when someone clicks the product card, the website opens "/products/uuid1" and then the productdetail.tsx uses useParams() to get the productID and searches the original products array to find the matching product.
@@ -67,6 +68,7 @@ function ProductDetail() {
               rating={Number(product?.rating)}
             />
           </div>
+          <AddToCartForm canBuy={product?.status == "active"} />
         </div>
       </section>
       <section className="space-y-6 overflow-hidden">
